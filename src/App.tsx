@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BookOpen, Download, History, Radio, Smartphone } from 'lucide-react';
+import { BookOpen, Download, FolderGit2, History, Radio, Smartphone } from 'lucide-react';
 import {
   buildFlipperIrFile,
   encodeLgNecFrame,
@@ -23,9 +23,10 @@ import { RemoteHandset } from './components/RemoteHandset';
 import { OutputTransport, SignalLabPanel } from './components/SignalLabPanel';
 import { ServiceGuidePanel } from './components/ServiceGuidePanel';
 import { ActivityLogPanel, SignalLogEntry } from './components/ActivityLogPanel';
+import { GithubApkPanel } from './components/GithubApkPanel';
 
-type DesktopPanel = 'signal' | 'guide' | 'log';
-type MobileTab = 'remote' | 'signal' | 'guide' | 'log';
+type DesktopPanel = 'signal' | 'apk' | 'guide' | 'log';
+type MobileTab = 'remote' | 'signal' | 'apk' | 'guide' | 'log';
 
 function formatClock(date: Date): string {
   return date.toLocaleTimeString([], {
@@ -274,6 +275,7 @@ export default function App() {
             {(
               [
                 ['signal', 'Signal Lab'],
+                ['apk', 'APK Builder'],
                 ['guide', 'Service Guide'],
                 ['log', 'Activity Log'],
               ] as const
@@ -339,9 +341,11 @@ export default function App() {
                 <h1 className="text-2xl font-bold tracking-tight text-[#F5F7FA]">
                   {desktopPanel === 'signal'
                     ? 'MKJ39170828 Signal Lab'
-                    : desktopPanel === 'guide'
-                      ? 'Factory Service Reference'
-                      : 'Session Transmission Log'}
+                    : desktopPanel === 'apk'
+                      ? 'Android APK & GitHub Export'
+                      : desktopPanel === 'guide'
+                        ? 'Factory Service Reference'
+                        : 'Session Transmission Log'}
                 </h1>
                 <div className="flex items-center gap-2 text-xs text-[#8A94A6] mt-1 font-mono tabular-nums">
                   <span>Address 0x04</span>
@@ -380,6 +384,15 @@ export default function App() {
               />
             </div>
 
+            {/* APK Builder & GitHub Panel */}
+            <div
+              className={`${
+                mobileTab === 'apk' ? 'block' : 'hidden'
+              } ${desktopPanel === 'apk' ? 'lg:block' : 'lg:hidden'}`}
+            >
+              <GithubApkPanel isAndroidApk={nativeIrStatus.isAndroidApk} />
+            </div>
+
             {/* Service Guide Panel */}
             <div
               className={`${
@@ -410,11 +423,12 @@ export default function App() {
         aria-label="Mobile sections"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#101318]/95 backdrop-blur-md border-t border-white/[0.08] pb-safe"
       >
-        <div className="grid grid-cols-4 h-14">
+        <div className="grid grid-cols-5 h-14">
           {(
             [
               ['remote', 'Remote', Smartphone],
               ['signal', 'Signal', Radio],
+              ['apk', 'APK', FolderGit2],
               ['guide', 'Guide', BookOpen],
               ['log', 'Log', History],
             ] as const
