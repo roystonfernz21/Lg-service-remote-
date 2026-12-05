@@ -1,0 +1,6 @@
+{
+  "name": "LG Service Remote",
+  "description": "Authentic LG MKJ39170828 Service Remote emulator with NEC 38kHz Audio-IR transmitter, WebOS LAN control, Pronto Hex generator, and Flipper Zero export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
